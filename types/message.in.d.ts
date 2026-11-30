@@ -2182,6 +2182,8 @@ declare namespace IncomingMessage {
   type TaobaoTmgQualityControlInspectOrderNotify = Message & { content?: MessageContent & { topic?: 'taobao_tmg_QualityControlInspectOrderNotify', content?: string | Taobao.Tmg.QualityControlInspectOrderNotify } };
   /** {@link Taobao.Tmg.TradeInspectOrderChangeTest 天猫国际 > 天猫国际品控质检单开放测试} */
   type TaobaoTmgTradeInspectOrderChangeTest = Message & { content?: MessageContent & { topic?: 'taobao_tmg_TradeInspectOrderChangeTest', content?: string | Taobao.Tmg.TradeInspectOrderChangeTest } };
+  /** {@link Taobao.Tmyp.RefundNodeNotify 天猫 > 天猫优品逆向节点消息} */
+  type TaobaoTmypRefundNodeNotify = Message & { content?: MessageContent & { topic?: 'taobao_tmyp_RefundNodeNotify', content?: string | Taobao.Tmyp.RefundNodeNotify } };
   /** {@link Taobao.Top.AuthCancel 平台消息 > 取消授权消息通知} */
   type TaobaoTopAuthCancel = Message & { content?: MessageContent & { topic?: 'taobao_top_AuthCancel', content?: string | Taobao.Top.AuthCancel } };
   /** {@link Taobao.Top.MqfNotify 平台消息 > mqf消息通道} */
@@ -5483,6 +5485,10 @@ declare namespace IncomingMessage {
   type TaobaoTmg = TaobaoTmgQualityControlInspectOrderNotify
     | TaobaoTmgTradeInspectOrderChangeTest;
   /**
+   * - {@link TaobaoTmypRefundNodeNotify 天猫 > 天猫优品逆向节点消息}
+   */
+  type TaobaoTmyp = TaobaoTmypRefundNodeNotify;
+  /**
    * - {@link TaobaoTopAuthCancel 平台消息 > 取消授权消息通知}
    * - {@link TaobaoTopMqfNotify 平台消息 > mqf消息通道}
    * - {@link TaobaoTopOnsSinianTest 平台消息 > 似年测试ONS}
@@ -6813,6 +6819,7 @@ declare namespace IncomingMessage {
    * - {@link TaobaoTc}
    * - {@link TaobaoTest}
    * - {@link TaobaoTmg}
+   * - {@link TaobaoTmyp}
    * - {@link TaobaoTop}
    * - {@link TaobaoTopadmin}
    * - {@link TaobaoTopats}
@@ -6942,6 +6949,7 @@ declare namespace IncomingMessage {
     | TaobaoTc
     | TaobaoTest
     | TaobaoTmg
+    | TaobaoTmyp
     | TaobaoTop
     | TaobaoTopadmin
     | TaobaoTopats

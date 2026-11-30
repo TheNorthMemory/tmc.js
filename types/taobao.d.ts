@@ -6926,6 +6926,25 @@ declare namespace Taobao.Tmg {
   }
 }
 
+/** 天猫 */
+declare namespace Taobao.Tmyp {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2826&docType=9 天猫优品逆向节点消息} */
+  interface RefundNodeNotify {
+    /** 逆向单号 */
+    aftersale_no: string;
+    /** 售后状态 */
+    aftersale_status: string;
+    /** 售后类型 */
+    aftersale_type: string;
+    /** 事件类型 */
+    event_type: string;
+    /** 淘宝子订单id */
+    sub_taobao_order_id: string;
+    /** 淘宝主订单id */
+    taobao_order_id: string;
+  }
+}
+
 /** 平台消息 */
 declare namespace Taobao.Top {
   /** {@link https://open.taobao.com/tmc.htm?docId=1317&docType=9 取消授权消息通知} */

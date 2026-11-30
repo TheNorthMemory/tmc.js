@@ -2194,6 +2194,8 @@ declare interface TaoTopicsDescriptor {
   taobao_tmg_QualityControlInspectOrderNotify(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmgQualityControlInspectOrderNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTmgTradeInspectOrderChangeTest 天猫国际 > 天猫国际品控质检单开放测试} */
   taobao_tmg_TradeInspectOrderChangeTest(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmgTradeInspectOrderChangeTest) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoTmypRefundNodeNotify 天猫 > 天猫优品逆向节点消息} */
+  taobao_tmyp_RefundNodeNotify(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmypRefundNodeNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopAuthCancel 平台消息 > 取消授权消息通知} */
   taobao_top_AuthCancel(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTopAuthCancel) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopMqfNotify 平台消息 > mqf消息通道} */
@@ -3364,6 +3366,8 @@ declare interface TaoTopicsDescriptor {
   taobao_test(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTest) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTmg} */
   taobao_tmg(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmg) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoTmyp} */
+  taobao_tmyp(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmyp) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTop} */
   taobao_top(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTop) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopadmin} */
@@ -5781,6 +5785,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_tmg_QualityControlInspectOrderNotify', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmgQualityControlInspectOrderNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTmgTradeInspectOrderChangeTest 天猫国际 > 天猫国际品控质检单开放测试} */
   on(topic: 'taobao_tmg_TradeInspectOrderChangeTest', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmgTradeInspectOrderChangeTest) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoTmypRefundNodeNotify 天猫 > 天猫优品逆向节点消息} */
+  on(topic: 'taobao_tmyp_RefundNodeNotify', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmypRefundNodeNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopAuthCancel 平台消息 > 取消授权消息通知} */
   on(topic: 'taobao_top_AuthCancel', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTopAuthCancel) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopMqfNotify 平台消息 > mqf消息通道} */
@@ -6951,6 +6957,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_test', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTest) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTmg} */
   on(topic: 'taobao_tmg', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmg) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoTmyp} */
+  on(topic: 'taobao_tmyp', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTmyp) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTop} */
   on(topic: 'taobao_top', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoTop) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoTopadmin} */
