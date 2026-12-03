@@ -1272,6 +1272,8 @@ declare namespace IncomingMessage {
   type IdleSellerJishiAiGenerateItemDesc = Message & { content?: MessageContent & { topic?: 'idle_seller_JishiAiGenerateItemDesc', content?: string | Idle.Seller.JishiAiGenerateItemDesc } };
   /** {@link Idle.Seller.ProShopStatus 闲鱼电商Saas > 闲鱼鱼小铺专业号身份变更状态} */
   type IdleSellerProShopStatus = Message & { content?: MessageContent & { topic?: 'idle_seller_ProShopStatus', content?: string | Idle.Seller.ProShopStatus } };
+  /** {@link Idle.Temai.ItemBlackTagChange 闲鱼电商Saas > 闲鱼品牌特卖商品黑标变更通知} */
+  type IdleTemaiItemBlackTagChange = Message & { content?: MessageContent & { topic?: 'idle_temai_ItemBlackTagChange', content?: string | Idle.Temai.ItemBlackTagChange } };
   /** {@link Idle.Topisv.CompensateNotice 闲鱼电商Saas > 闲鱼开放平台-服务赔付单变更消息通知} */
   type IdleTopisvCompensateNotice = Message & { content?: MessageContent & { topic?: 'idle_topisv_CompensateNotice', content?: string | Idle.Topisv.CompensateNotice } };
   /** {@link Idle.Topisv.GlobalProductNotice 闲鱼电商Saas > 闲鱼开放平台-国际货品变更消息通知} */
@@ -1474,6 +1476,8 @@ declare namespace IncomingMessage {
   type TaobaoDdPush = Message & { content?: MessageContent & { topic?: 'taobao_dd_Push', content?: string | Taobao.Dd.Push } };
   /** {@link Taobao.Diandian.ServeOrder 淘宝点点 > 淘宝点点服务订单下单消息} */
   type TaobaoDiandianServeOrder = Message & { content?: MessageContent & { topic?: 'taobao_diandian_ServeOrder', content?: string | Taobao.Diandian.ServeOrder } };
+  /** {@link Taobao.Dispute.DisputeChanged 淘宝 > 售后纠纷变更消息} */
+  type TaobaoDisputeDisputeChanged = Message & { content?: MessageContent & { topic?: 'taobao_dispute_DisputeChanged', content?: string | Taobao.Dispute.DisputeChanged } };
   /** {@link Taobao.Dispute.ExchangeAgree 淘宝 > 同意换货} */
   type TaobaoDisputeExchangeAgree = Message & { content?: MessageContent & { topic?: 'taobao_dispute_ExchangeAgree', content?: string | Taobao.Dispute.ExchangeAgree } };
   /** {@link Taobao.Dispute.ExchangeClosed 淘宝 > 买家关闭换货协议} */
@@ -4337,6 +4341,10 @@ declare namespace IncomingMessage {
     | IdleSellerJishiAiGenerateItemDesc
     | IdleSellerProShopStatus;
   /**
+   * - {@link IdleTemaiItemBlackTagChange 闲鱼电商Saas > 闲鱼品牌特卖商品黑标变更通知}
+   */
+  type IdleTemai = IdleTemaiItemBlackTagChange;
+  /**
    * - {@link IdleTopisvCompensateNotice 闲鱼电商Saas > 闲鱼开放平台-服务赔付单变更消息通知}
    * - {@link IdleTopisvGlobalProductNotice 闲鱼电商Saas > 闲鱼开放平台-国际货品变更消息通知}
    * - {@link IdleTopisvItemNotice 闲鱼电商Saas > 闲鱼开放平台-商品变更消息通知}
@@ -4621,6 +4629,7 @@ declare namespace IncomingMessage {
    */
   type TaobaoDiandian = TaobaoDiandianServeOrder;
   /**
+   * - {@link TaobaoDisputeDisputeChanged 淘宝 > 售后纠纷变更消息}
    * - {@link TaobaoDisputeExchangeAgree 淘宝 > 同意换货}
    * - {@link TaobaoDisputeExchangeClosed 淘宝 > 买家关闭换货协议}
    * - {@link TaobaoDisputeExchangeModified 淘宝 > 买家修改换货申请}
@@ -4645,7 +4654,8 @@ declare namespace IncomingMessage {
    * - {@link TaobaoDisputeReshippingSellerRefused 淘宝 > 补寄-商家拒绝申请}
    * - {@link TaobaoDisputeTaobaoInterApplied 淘宝 > 申请小二介入}
    */
-  type TaobaoDispute = TaobaoDisputeExchangeAgree
+  type TaobaoDispute = TaobaoDisputeDisputeChanged
+    | TaobaoDisputeExchangeAgree
     | TaobaoDisputeExchangeClosed
     | TaobaoDisputeExchangeModified
     | TaobaoDisputeExchangeSellerConfirmed
@@ -6642,6 +6652,7 @@ declare namespace IncomingMessage {
    * - {@link IdleNewoutlets}
    * - {@link IdleRecycle}
    * - {@link IdleSeller}
+   * - {@link IdleTemai}
    * - {@link IdleTopisv}
    * - {@link IdleTrade}
    * - {@link IdleTranferpay}
@@ -6667,6 +6678,7 @@ declare namespace IncomingMessage {
     | IdleNewoutlets
     | IdleRecycle
     | IdleSeller
+    | IdleTemai
     | IdleTopisv
     | IdleTrade
     | IdleTranferpay

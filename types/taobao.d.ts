@@ -1084,6 +1084,22 @@ declare namespace Taobao.Diandian {
 
 /** 淘宝 */
 declare namespace Taobao.Dispute {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2829&docType=9 售后纠纷变更消息} */
+  interface DisputeChanged {
+    /** 事件类型 cancel 取消 finish 完结 apply 创建 */
+    action: string;
+    /** 纠纷单ID */
+    dispute_id: string;
+    /** 更新时间 */
+    modified: string;
+    /** 子订单ID */
+    oid: string;
+    /** 退款ID */
+    refund_id: string;
+    /** 卖家openUid */
+    seller_open_uid: string;
+  }
+
   /** {@link https://open.taobao.com/tmc.htm?docId=2400&docType=9 同意换货} */
   interface ExchangeAgree {
     /** 更新时间 */

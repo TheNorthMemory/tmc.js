@@ -542,6 +542,35 @@ declare namespace Idle.Seller {
 }
 
 /** 闲鱼电商Saas */
+declare namespace Idle.Temai {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2828&docType=9 闲鱼品牌特卖商品黑标变更通知} */
+  interface ItemBlackTagChange {
+    /** 事件唯一 ID，重投沿用原值 */
+    event_id: string;
+    /** 本次变更或判定完成时间，Unix 毫秒时间戳，重投沿用原值 */
+    event_time: number;
+    /** 事件类型：TAG_ADDED 加标，TAG_REMOVED 去标，TAG_REJECTED 判定未通过 */
+    event_type: string;
+    /** 本次处理完成后是否有黑标 */
+    is_black_tag_item: boolean;
+    /** 商品 ID */
+    item_id: string;
+    /** 价格不达标时返回，表示商品是否有真实 SKU */
+    multi_sku?: boolean;
+    /** 无黑标时返回的原因码 */
+    not_black_tag_reason_code?: string;
+    /** 无黑标时返回的原因文案 */
+    not_black_tag_reason_message?: string;
+    /** 卖家 ID */
+    seller_id: string;
+    /** 价格不达标时返回的建议价区间，JSON 字符串 */
+    suggest_price_range?: string;
+    /** 价格不达标时返回的 SKU 建议价明细，JSON 字符串 */
+    suggest_price_skus?: string;
+  }
+}
+
+/** 闲鱼电商Saas */
 declare namespace Idle.Topisv {
   /** {@link https://open.taobao.com/tmc.htm?docId=2416&docType=9 闲鱼开放平台-服务赔付单变更消息通知} */
   interface CompensateNotice {

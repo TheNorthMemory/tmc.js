@@ -1284,6 +1284,8 @@ declare interface TaoTopicsDescriptor {
   idle_seller_JishiAiGenerateItemDesc(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleSellerJishiAiGenerateItemDesc) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleSellerProShopStatus 闲鱼电商Saas > 闲鱼鱼小铺专业号身份变更状态} */
   idle_seller_ProShopStatus(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleSellerProShopStatus) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleTemaiItemBlackTagChange 闲鱼电商Saas > 闲鱼品牌特卖商品黑标变更通知} */
+  idle_temai_ItemBlackTagChange(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleTemaiItemBlackTagChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisvCompensateNotice 闲鱼电商Saas > 闲鱼开放平台-服务赔付单变更消息通知} */
   idle_topisv_CompensateNotice(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleTopisvCompensateNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisvGlobalProductNotice 闲鱼电商Saas > 闲鱼开放平台-国际货品变更消息通知} */
@@ -1486,6 +1488,8 @@ declare interface TaoTopicsDescriptor {
   taobao_dd_Push(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDdPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDiandianServeOrder 淘宝点点 > 淘宝点点服务订单下单消息} */
   taobao_diandian_ServeOrder(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDiandianServeOrder) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoDisputeDisputeChanged 淘宝 > 售后纠纷变更消息} */
+  taobao_dispute_DisputeChanged(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDisputeDisputeChanged) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDisputeExchangeAgree 淘宝 > 同意换货} */
   taobao_dispute_ExchangeAgree(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDisputeExchangeAgree) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDisputeExchangeClosed 淘宝 > 买家关闭换货协议} */
@@ -3128,6 +3132,8 @@ declare interface TaoTopicsDescriptor {
   idle_recycle(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleRecycle) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleSeller} */
   idle_seller(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleSeller) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleTemai} */
+  idle_temai(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleTemai) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisv} */
   idle_topisv(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleTopisv) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTrade} */
@@ -4875,6 +4881,8 @@ declare interface TaoEventsListener {
   on(topic: 'idle_seller_JishiAiGenerateItemDesc', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleSellerJishiAiGenerateItemDesc) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleSellerProShopStatus 闲鱼电商Saas > 闲鱼鱼小铺专业号身份变更状态} */
   on(topic: 'idle_seller_ProShopStatus', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleSellerProShopStatus) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleTemaiItemBlackTagChange 闲鱼电商Saas > 闲鱼品牌特卖商品黑标变更通知} */
+  on(topic: 'idle_temai_ItemBlackTagChange', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleTemaiItemBlackTagChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisvCompensateNotice 闲鱼电商Saas > 闲鱼开放平台-服务赔付单变更消息通知} */
   on(topic: 'idle_topisv_CompensateNotice', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleTopisvCompensateNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisvGlobalProductNotice 闲鱼电商Saas > 闲鱼开放平台-国际货品变更消息通知} */
@@ -5077,6 +5085,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_dd_Push', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDdPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDiandianServeOrder 淘宝点点 > 淘宝点点服务订单下单消息} */
   on(topic: 'taobao_diandian_ServeOrder', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDiandianServeOrder) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoDisputeDisputeChanged 淘宝 > 售后纠纷变更消息} */
+  on(topic: 'taobao_dispute_DisputeChanged', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDisputeDisputeChanged) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDisputeExchangeAgree 淘宝 > 同意换货} */
   on(topic: 'taobao_dispute_ExchangeAgree', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDisputeExchangeAgree) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDisputeExchangeClosed 淘宝 > 买家关闭换货协议} */
@@ -6719,6 +6729,8 @@ declare interface TaoEventsListener {
   on(topic: 'idle_recycle', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleRecycle) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleSeller} */
   on(topic: 'idle_seller', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleSeller) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleTemai} */
+  on(topic: 'idle_temai', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleTemai) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTopisv} */
   on(topic: 'idle_topisv', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleTopisv) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleTrade} */
