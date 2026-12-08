@@ -2504,6 +2504,8 @@ declare namespace IncomingMessage {
   type TmallHomeserviceOnsiteServiceOrder = Message & { content?: MessageContent & { topic?: 'tmall_homeservice_OnsiteServiceOrder', content?: string | Tmall.Homeservice.OnsiteServiceOrder } };
   /** {@link Tmall.Homeservice.TradeRefund 天猫服务 > 交易逆向消息} */
   type TmallHomeserviceTradeRefund = Message & { content?: MessageContent & { topic?: 'tmall_homeservice_TradeRefund', content?: string | Tmall.Homeservice.TradeRefund } };
+  /** {@link Tmall.Homeservice.WorkerAnnouncementUpdate 天猫服务 > 家享服务师傅公告发布和撤回通知} */
+  type TmallHomeserviceWorkerAnnouncementUpdate = Message & { content?: MessageContent & { topic?: 'tmall_homeservice_WorkerAnnouncementUpdate', content?: string | Tmall.Homeservice.WorkerAnnouncementUpdate } };
   /** {@link Tmall.Ifpfulfill.ResultNotice 天猫 > 创建订单结果通知接口} */
   type TmallIfpfulfillResultNotice = Message & { content?: MessageContent & { topic?: 'tmall_ifpfulfill_ResultNotice', content?: string | Tmall.Ifpfulfill.ResultNotice } };
   /** {@link Tmall.Jst.BusinessInformationSend 天猫 > 商家消息} */
@@ -5878,12 +5880,14 @@ declare namespace IncomingMessage {
    * - {@link TmallHomeserviceLogisticsUpdate 天猫服务 > 天猫家享服务物流更新}
    * - {@link TmallHomeserviceOnsiteServiceOrder 天猫服务 > 线下服务收费单消息}
    * - {@link TmallHomeserviceTradeRefund 天猫服务 > 交易逆向消息}
+   * - {@link TmallHomeserviceWorkerAnnouncementUpdate 天猫服务 > 家享服务师傅公告发布和撤回通知}
    */
   type TmallHomeservice = TmallHomeserviceGroupWorkcardCreate
     | TmallHomeserviceInquiryOrderUpdate
     | TmallHomeserviceLogisticsUpdate
     | TmallHomeserviceOnsiteServiceOrder
-    | TmallHomeserviceTradeRefund;
+    | TmallHomeserviceTradeRefund
+    | TmallHomeserviceWorkerAnnouncementUpdate;
   /**
    * - {@link TmallIfpfulfillResultNotice 天猫 > 创建订单结果通知接口}
    */

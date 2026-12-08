@@ -504,6 +504,20 @@ declare namespace Tmall.Homeservice {
     /** 工单id列表 */
     work_card_ids: string;
   }
+
+  /** {@link https://open.taobao.com/tmc.htm?docId=2830&docType=9 家享服务师傅公告发布和撤回通知} */
+  interface WorkerAnnouncementUpdate {
+    /** PUBLISH 表示发布，RECALL 表示撤回。撤回仅携带 announcement_id 和 action。 */
+    action: string;
+    /** 公告编号，发布和撤回使用同一编号。 */
+    announcement_id: string;
+    /** 仅发布时携带。消息体中为 JSON 对象：title 为标题，content_type 为 TEXT（文字）、IMAGE（图片）或 MIXED（图文），text 为正文，image_urls 为海报 URL 数组。 */
+    content?: string;
+    /** 公告截止时间，仅发布时携带，格式 yyyy-MM-dd HH:mm:ss。 */
+    end_time?: string;
+    /** 公告开始时间，仅发布时携带，格式 yyyy-MM-dd HH:mm:ss。 */
+    start_time?: string;
+  }
 }
 
 /** 天猫 */

@@ -2516,6 +2516,8 @@ declare interface TaoTopicsDescriptor {
   tmall_homeservice_OnsiteServiceOrder(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceOnsiteServiceOrder) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallHomeserviceTradeRefund 天猫服务 > 交易逆向消息} */
   tmall_homeservice_TradeRefund(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceTradeRefund) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TmallHomeserviceWorkerAnnouncementUpdate 天猫服务 > 家享服务师傅公告发布和撤回通知} */
+  tmall_homeservice_WorkerAnnouncementUpdate(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceWorkerAnnouncementUpdate) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallIfpfulfillResultNotice 天猫 > 创建订单结果通知接口} */
   tmall_ifpfulfill_ResultNotice(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallIfpfulfillResultNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallJstBusinessInformationSend 天猫 > 商家消息} */
@@ -6113,6 +6115,8 @@ declare interface TaoEventsListener {
   on(topic: 'tmall_homeservice_OnsiteServiceOrder', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceOnsiteServiceOrder) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallHomeserviceTradeRefund 天猫服务 > 交易逆向消息} */
   on(topic: 'tmall_homeservice_TradeRefund', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceTradeRefund) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TmallHomeserviceWorkerAnnouncementUpdate 天猫服务 > 家享服务师傅公告发布和撤回通知} */
+  on(topic: 'tmall_homeservice_WorkerAnnouncementUpdate', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallHomeserviceWorkerAnnouncementUpdate) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallIfpfulfillResultNotice 天猫 > 创建订单结果通知接口} */
   on(topic: 'tmall_ifpfulfill_ResultNotice', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallIfpfulfillResultNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallJstBusinessInformationSend 天猫 > 商家消息} */
