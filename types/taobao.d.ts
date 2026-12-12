@@ -1981,6 +1981,27 @@ declare namespace Taobao.Fenxiao {
 }
 
 /** 淘宝 */
+declare namespace Taobao.Ffos {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2831&docType=9 超值优选.商品状态变更通知} */
+  interface ItemStatusChange {
+    /** 业务单号(例如：犀牛铺货单号) */
+    biz_order_no: string;
+    /** 淘宝商品ID */
+    item_id: string;
+    /** 计划上架时间，格式 yyyy-MM-dd HH:mm:ss，仅 PLAN_UPSHELF 携带 */
+    plan_time?: string;
+    /** 幂等请求ID */
+    req_id: string;
+    /** 淘宝SKU ID列表；为空操作商品维度，非空操作指定SKU */
+    sku_ids?: string;
+    /** 来源单号(例如：犀牛单号xxx) */
+    source_item_no: string;
+    /** 通知类型:PLAN_UPSHELF-计划上架(结合 planTime 使用)，UPSHELF-上架，DOWNSHELF-下架，CANCEL_SUPPLY-解除供货关系 */
+    type: string;
+  }
+}
+
+/** 淘宝 */
 declare namespace Taobao.Film {
   /** {@link https://open.taobao.com/tmc.htm?docId=982&docType=9 淘宝电影tforder消息推送（外部）} */
   interface ExternalOrderPush {
@@ -4289,6 +4310,18 @@ declare namespace Taobao.Ofn {
     rate_content: string;
     /** 1是好评，0 是差评 */
     rate_grade: string;
+  }
+
+  /** {@link https://open.taobao.com/tmc.htm?docId=2827&docType=9 以旧换新旧机履行事件同步} */
+  interface RecycleFulfilmentEventSync {
+    /** 事件数据JSON字符串。公共字段：schema_version版本(1)、event_id通知标识、event_time事件时间、task_id缓存回收单号、waybill_no旧机运单号、service_code服务编码、consignment_type托寄物类型；按事件携带fulfil_order_code、service_unit_code、biz_status、sub_status、operate_time、error_code、error_message。取消通知cancel_data包含cancelled_waybill_no、cancel_result(SUCCESS/FAILED/UNKNOWN)、cancel_error_msg、cancel_time、agent_waybill_flag_removed；仅抹标并查询可见后通知，取消失败不代表取消成功。进度异常abnormal_data包含new_waybill_no、new_signed_time、expected_sub_status、actual_sub_status、checked_time、description。不含节点业务详情、录音或图片链接。 */
+    event_data: string;
+    /** 事件类型：QSYT_SERVICE_ACCEPTED接单；QSYT_SERVICE_REJECTED拒单；QSYT_SERVICE_NODE_UPDATED节点更新；QSYT_SERVICE_ERROR异常；QSYT_SERVICE_FINISHED服务完成；QSYT_OLD_WAYBILL_CANCELLED取消通知；QSYT_RECYCLE_PROGRESS_ABNORMAL回收进度异常。 */
+    event_type: string;
+    /** 关联新机订单号 */
+    new_order_id: number;
+    /** 正式回收单号，消息业务主体 */
+    recycle_order_id: number;
   }
 }
 

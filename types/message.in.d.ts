@@ -1598,6 +1598,8 @@ declare namespace IncomingMessage {
   type TaobaoFenxiaoFxTradeRefundCreate = Message & { content?: MessageContent & { topic?: 'taobao_fenxiao_FxTradeRefundCreate', content?: string | Taobao.Fenxiao.FxTradeRefundCreate } };
   /** {@link Taobao.Fenxiao.FxTradeRefundSuccess 淘宝分销 > 下游订单退款完成消息} */
   type TaobaoFenxiaoFxTradeRefundSuccess = Message & { content?: MessageContent & { topic?: 'taobao_fenxiao_FxTradeRefundSuccess', content?: string | Taobao.Fenxiao.FxTradeRefundSuccess } };
+  /** {@link Taobao.Ffos.ItemStatusChange 淘宝 > 超值优选.商品状态变更通知} */
+  type TaobaoFfosItemStatusChange = Message & { content?: MessageContent & { topic?: 'taobao_ffos_ItemStatusChange', content?: string | Taobao.Ffos.ItemStatusChange } };
   /** {@link Taobao.Film.ExternalOrderPush 淘宝 > 淘宝电影tforder消息推送（外部）} */
   type TaobaoFilmExternalOrderPush = Message & { content?: MessageContent & { topic?: 'taobao_film_ExternalOrderPush', content?: string | Taobao.Film.ExternalOrderPush } };
   /** {@link Taobao.Film.OrderPush 淘宝 > 淘宝电影tforder消息推送} */
@@ -1858,6 +1860,8 @@ declare namespace IncomingMessage {
   type TaobaoOfnQaAmountConfirm = Message & { content?: MessageContent & { topic?: 'taobao_ofn_QaAmountConfirm', content?: string | Taobao.Ofn.QaAmountConfirm } };
   /** {@link Taobao.Ofn.RateSync 服务市场 > 以旧换新回收单评价消息} */
   type TaobaoOfnRateSync = Message & { content?: MessageContent & { topic?: 'taobao_ofn_RateSync', content?: string | Taobao.Ofn.RateSync } };
+  /** {@link Taobao.Ofn.RecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
+  type TaobaoOfnRecycleFulfilmentEventSync = Message & { content?: MessageContent & { topic?: 'taobao_ofn_RecycleFulfilmentEventSync', content?: string | Taobao.Ofn.RecycleFulfilmentEventSync } };
   /** {@link Taobao.Openaccount.DataSync 导购平台 > openaccount数据同步} */
   type TaobaoOpenaccountDataSync = Message & { content?: MessageContent & { topic?: 'taobao_openaccount_DataSync', content?: string | Taobao.Openaccount.DataSync } };
   /** {@link Taobao.Opencrm.AuthTouchMessage 客户运营平台API > 营销短信授权消息} */
@@ -4765,6 +4769,10 @@ declare namespace IncomingMessage {
     | TaobaoFenxiaoFxTradeRefundCreate
     | TaobaoFenxiaoFxTradeRefundSuccess;
   /**
+   * - {@link TaobaoFfosItemStatusChange 淘宝 > 超值优选.商品状态变更通知}
+   */
+  type TaobaoFfos = TaobaoFfosItemStatusChange;
+  /**
    * - {@link TaobaoFilmExternalOrderPush 淘宝 > 淘宝电影tforder消息推送（外部）}
    * - {@link TaobaoFilmOrderPush 淘宝 > 淘宝电影tforder消息推送}
    * - {@link TaobaoFilmRefundTicketPush 淘宝 > 淘宝电影退票消息推送}
@@ -5084,6 +5092,7 @@ declare namespace IncomingMessage {
    * - {@link TaobaoOfnOrderStatusSync 服务市场 > 以旧换新回收单状态同步}
    * - {@link TaobaoOfnQaAmountConfirm 服务市场 > 以旧换新质检价格通知}
    * - {@link TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息}
+   * - {@link TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步}
    */
   type TaobaoOfn = TaobaoOfnBindWaybillResult
     | TaobaoOfnCreditPayStatusChange
@@ -5091,7 +5100,8 @@ declare namespace IncomingMessage {
     | TaobaoOfnNewOrderEventSync
     | TaobaoOfnOrderStatusSync
     | TaobaoOfnQaAmountConfirm
-    | TaobaoOfnRateSync;
+    | TaobaoOfnRateSync
+    | TaobaoOfnRecycleFulfilmentEventSync;
   /**
    * - {@link TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步}
    */
@@ -6763,6 +6773,7 @@ declare namespace IncomingMessage {
    * - {@link TaobaoEinvoice}
    * - {@link TaobaoEpp}
    * - {@link TaobaoFenxiao}
+   * - {@link TaobaoFfos}
    * - {@link TaobaoFilm}
    * - {@link TaobaoFliggy}
    * - {@link TaobaoFsc}
@@ -6893,6 +6904,7 @@ declare namespace IncomingMessage {
     | TaobaoEinvoice
     | TaobaoEpp
     | TaobaoFenxiao
+    | TaobaoFfos
     | TaobaoFilm
     | TaobaoFliggy
     | TaobaoFsc

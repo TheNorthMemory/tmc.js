@@ -1610,6 +1610,8 @@ declare interface TaoTopicsDescriptor {
   taobao_fenxiao_FxTradeRefundCreate(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiaoFxTradeRefundCreate) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFenxiaoFxTradeRefundSuccess 淘宝分销 > 下游订单退款完成消息} */
   taobao_fenxiao_FxTradeRefundSuccess(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiaoFxTradeRefundSuccess) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoFfosItemStatusChange 淘宝 > 超值优选.商品状态变更通知} */
+  taobao_ffos_ItemStatusChange(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFfosItemStatusChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilmExternalOrderPush 淘宝 > 淘宝电影tforder消息推送（外部）} */
   taobao_film_ExternalOrderPush(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFilmExternalOrderPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilmOrderPush 淘宝 > 淘宝电影tforder消息推送} */
@@ -1870,6 +1872,8 @@ declare interface TaoTopicsDescriptor {
   taobao_ofn_QaAmountConfirm(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnQaAmountConfirm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息} */
   taobao_ofn_RateSync(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRateSync) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
+  taobao_ofn_RecycleFulfilmentEventSync(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步} */
   taobao_openaccount_DataSync(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOpenaccountDataSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpencrmAuthTouchMessage 客户运营平台API > 营销短信授权消息} */
@@ -3230,6 +3234,8 @@ declare interface TaoTopicsDescriptor {
   taobao_epp(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEpp) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFenxiao} */
   taobao_fenxiao(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiao) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoFfos} */
+  taobao_ffos(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFfos) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilm} */
   taobao_film(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFilm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFliggy} */
@@ -5209,6 +5215,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_fenxiao_FxTradeRefundCreate', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiaoFxTradeRefundCreate) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFenxiaoFxTradeRefundSuccess 淘宝分销 > 下游订单退款完成消息} */
   on(topic: 'taobao_fenxiao_FxTradeRefundSuccess', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiaoFxTradeRefundSuccess) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoFfosItemStatusChange 淘宝 > 超值优选.商品状态变更通知} */
+  on(topic: 'taobao_ffos_ItemStatusChange', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFfosItemStatusChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilmExternalOrderPush 淘宝 > 淘宝电影tforder消息推送（外部）} */
   on(topic: 'taobao_film_ExternalOrderPush', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFilmExternalOrderPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilmOrderPush 淘宝 > 淘宝电影tforder消息推送} */
@@ -5469,6 +5477,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_ofn_QaAmountConfirm', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnQaAmountConfirm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息} */
   on(topic: 'taobao_ofn_RateSync', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRateSync) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
+  on(topic: 'taobao_ofn_RecycleFulfilmentEventSync', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步} */
   on(topic: 'taobao_openaccount_DataSync', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOpenaccountDataSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpencrmAuthTouchMessage 客户运营平台API > 营销短信授权消息} */
@@ -6829,6 +6839,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_epp', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEpp) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFenxiao} */
   on(topic: 'taobao_fenxiao', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFenxiao) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoFfos} */
+  on(topic: 'taobao_ffos', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFfos) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFilm} */
   on(topic: 'taobao_film', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoFilm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoFliggy} */
