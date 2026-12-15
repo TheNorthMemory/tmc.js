@@ -1218,6 +1218,8 @@ declare namespace IncomingMessage {
   type IdleConsignmentiiOrderSyn = Message & { content?: MessageContent & { topic?: 'idle_consignmentii_OrderSyn', content?: string | Idle.Consignmentii.OrderSyn } };
   /** {@link Idle.Cro.PunishMsg 闲鱼电商Saas > 闲鱼安全处罚消息} */
   type IdleCroPunishMsg = Message & { content?: MessageContent & { topic?: 'idle_cro_PunishMsg', content?: string | Idle.Cro.PunishMsg } };
+  /** {@link Idle.Cyclepay.NotifyRecharge 闲鱼 > 周期代扣通知充值接口} */
+  type IdleCyclepayNotifyRecharge = Message & { content?: MessageContent & { topic?: 'idle_cyclepay_NotifyRecharge', content?: string | Idle.Cyclepay.NotifyRecharge } };
   /** {@link Idle.Cycleshop.GoodsNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-货品变更通知} */
   type IdleCycleshopGoodsNotice = Message & { content?: MessageContent & { topic?: 'idle_cycleshop_GoodsNotice', content?: string | Idle.Cycleshop.GoodsNotice } };
   /** {@link Idle.Cycleshop.SaleOrderNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-销售单变更通知} */
@@ -4267,6 +4269,10 @@ declare namespace IncomingMessage {
    */
   type IdleCro = IdleCroPunishMsg;
   /**
+   * - {@link IdleCyclepayNotifyRecharge 闲鱼 > 周期代扣通知充值接口}
+   */
+  type IdleCyclepay = IdleCyclepayNotifyRecharge;
+  /**
    * - {@link IdleCycleshopGoodsNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-货品变更通知}
    * - {@link IdleCycleshopSaleOrderNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-销售单变更通知}
    */
@@ -6653,6 +6659,7 @@ declare namespace IncomingMessage {
    * - {@link IdleConsignment}
    * - {@link IdleConsignmentii}
    * - {@link IdleCro}
+   * - {@link IdleCyclepay}
    * - {@link IdleCycleshop}
    * - {@link IdleDistribution}
    * - {@link IdleEticket}
@@ -6679,6 +6686,7 @@ declare namespace IncomingMessage {
     | IdleConsignment
     | IdleConsignmentii
     | IdleCro
+    | IdleCyclepay
     | IdleCycleshop
     | IdleDistribution
     | IdleEticket

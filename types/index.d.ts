@@ -1230,6 +1230,8 @@ declare interface TaoTopicsDescriptor {
   idle_consignmentii_OrderSyn(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleConsignmentiiOrderSyn) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCroPunishMsg 闲鱼电商Saas > 闲鱼安全处罚消息} */
   idle_cro_PunishMsg(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCroPunishMsg) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleCyclepayNotifyRecharge 闲鱼 > 周期代扣通知充值接口} */
+  idle_cyclepay_NotifyRecharge(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCyclepayNotifyRecharge) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshopGoodsNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-货品变更通知} */
   idle_cycleshop_GoodsNotice(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCycleshopGoodsNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshopSaleOrderNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-销售单变更通知} */
@@ -3112,6 +3114,8 @@ declare interface TaoTopicsDescriptor {
   idle_consignmentii(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleConsignmentii) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCro} */
   idle_cro(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCro) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleCyclepay} */
+  idle_cyclepay(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCyclepay) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshop} */
   idle_cycleshop(fn: (this: TaoMessageConsumer, message: IncomingMessage.IdleCycleshop) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleDistribution} */
@@ -4835,6 +4839,8 @@ declare interface TaoEventsListener {
   on(topic: 'idle_consignmentii_OrderSyn', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleConsignmentiiOrderSyn) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCroPunishMsg 闲鱼电商Saas > 闲鱼安全处罚消息} */
   on(topic: 'idle_cro_PunishMsg', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCroPunishMsg) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleCyclepayNotifyRecharge 闲鱼 > 周期代扣通知充值接口} */
+  on(topic: 'idle_cyclepay_NotifyRecharge', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCyclepayNotifyRecharge) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshopGoodsNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-货品变更通知} */
   on(topic: 'idle_cycleshop_GoodsNotice', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCycleshopGoodsNotice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshopSaleOrderNotice 闲鱼循环商店-消息前台 > 闲鱼循环商店-销售单变更通知} */
@@ -6717,6 +6723,8 @@ declare interface TaoEventsListener {
   on(topic: 'idle_consignmentii', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleConsignmentii) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCro} */
   on(topic: 'idle_cro', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCro) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.IdleCyclepay} */
+  on(topic: 'idle_cyclepay', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCyclepay) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleCycleshop} */
   on(topic: 'idle_cycleshop', listener: (this: TaoMessageConsumer, message: IncomingMessage.IdleCycleshop) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.IdleDistribution} */

@@ -144,6 +144,17 @@ declare namespace Idle.Cro {
   }
 }
 
+/** 闲鱼 */
+declare namespace Idle.Cyclepay {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2835&docType=9 周期代扣通知充值接口} */
+  interface NotifyRecharge {
+    /** 订单ID */
+    order_id: string;
+    /** 卖家ID */
+    seller_id: string;
+  }
+}
+
 /** 闲鱼循环商店-消息前台 */
 declare namespace Idle.Cycleshop {
   /** {@link https://open.taobao.com/tmc.htm?docId=2499&docType=9 闲鱼循环商店-货品变更通知} */
