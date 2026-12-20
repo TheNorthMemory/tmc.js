@@ -1862,6 +1862,8 @@ declare namespace IncomingMessage {
   type TaobaoOfnQaAmountConfirm = Message & { content?: MessageContent & { topic?: 'taobao_ofn_QaAmountConfirm', content?: string | Taobao.Ofn.QaAmountConfirm } };
   /** {@link Taobao.Ofn.RateSync 服务市场 > 以旧换新回收单评价消息} */
   type TaobaoOfnRateSync = Message & { content?: MessageContent & { topic?: 'taobao_ofn_RateSync', content?: string | Taobao.Ofn.RateSync } };
+  /** {@link Taobao.Ofn.RecycleFeePay 服务市场 > 回收商拆旧费打款成功} */
+  type TaobaoOfnRecycleFeePay = Message & { content?: MessageContent & { topic?: 'taobao_ofn_RecycleFeePay', content?: string | Taobao.Ofn.RecycleFeePay } };
   /** {@link Taobao.Ofn.RecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
   type TaobaoOfnRecycleFulfilmentEventSync = Message & { content?: MessageContent & { topic?: 'taobao_ofn_RecycleFulfilmentEventSync', content?: string | Taobao.Ofn.RecycleFulfilmentEventSync } };
   /** {@link Taobao.Openaccount.DataSync 导购平台 > openaccount数据同步} */
@@ -5098,6 +5100,7 @@ declare namespace IncomingMessage {
    * - {@link TaobaoOfnOrderStatusSync 服务市场 > 以旧换新回收单状态同步}
    * - {@link TaobaoOfnQaAmountConfirm 服务市场 > 以旧换新质检价格通知}
    * - {@link TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息}
+   * - {@link TaobaoOfnRecycleFeePay 服务市场 > 回收商拆旧费打款成功}
    * - {@link TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步}
    */
   type TaobaoOfn = TaobaoOfnBindWaybillResult
@@ -5107,6 +5110,7 @@ declare namespace IncomingMessage {
     | TaobaoOfnOrderStatusSync
     | TaobaoOfnQaAmountConfirm
     | TaobaoOfnRateSync
+    | TaobaoOfnRecycleFeePay
     | TaobaoOfnRecycleFulfilmentEventSync;
   /**
    * - {@link TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步}

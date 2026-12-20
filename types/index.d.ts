@@ -1874,6 +1874,8 @@ declare interface TaoTopicsDescriptor {
   taobao_ofn_QaAmountConfirm(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnQaAmountConfirm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息} */
   taobao_ofn_RateSync(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRateSync) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoOfnRecycleFeePay 服务市场 > 回收商拆旧费打款成功} */
+  taobao_ofn_RecycleFeePay(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFeePay) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
   taobao_ofn_RecycleFulfilmentEventSync(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步} */
@@ -5483,6 +5485,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_ofn_QaAmountConfirm', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnQaAmountConfirm) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRateSync 服务市场 > 以旧换新回收单评价消息} */
   on(topic: 'taobao_ofn_RateSync', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRateSync) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoOfnRecycleFeePay 服务市场 > 回收商拆旧费打款成功} */
+  on(topic: 'taobao_ofn_RecycleFeePay', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFeePay) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync 服务市场 > 以旧换新旧机履行事件同步} */
   on(topic: 'taobao_ofn_RecycleFulfilmentEventSync', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoOfnRecycleFulfilmentEventSync) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoOpenaccountDataSync 导购平台 > openaccount数据同步} */

@@ -4312,6 +4312,18 @@ declare namespace Taobao.Ofn {
     rate_grade: string;
   }
 
+  /** {@link https://open.taobao.com/tmc.htm?docId=2836&docType=9 回收商拆旧费打款成功} */
+  interface RecycleFeePay {
+    /** 支付宝流水号 */
+    alipay_trade_no: string;
+    /** 打款金额 （元，固定两位小数） */
+    pay_amount: string;
+    /** 打款成功时间 （13 位毫秒时间戳） */
+    pay_time: string;
+    /** 回收单号 */
+    recycle_order_id: string;
+  }
+
   /** {@link https://open.taobao.com/tmc.htm?docId=2827&docType=9 以旧换新旧机履行事件同步} */
   interface RecycleFulfilmentEventSync {
     /** 事件数据JSON字符串。公共字段：schema_version版本(1)、event_id通知标识、event_time事件时间、task_id缓存回收单号、waybill_no旧机运单号、service_code服务编码、consignment_type托寄物类型；按事件携带fulfil_order_code、service_unit_code、biz_status、sub_status、operate_time、error_code、error_message。取消通知cancel_data包含cancelled_waybill_no、cancel_result(SUCCESS/FAILED/UNKNOWN)、cancel_error_msg、cancel_time、agent_waybill_flag_removed；仅抹标并查询可见后通知，取消失败不代表取消成功。进度异常abnormal_data包含new_waybill_no、new_signed_time、expected_sub_status、actual_sub_status、checked_time、description。不含节点业务详情、录音或图片链接。 */
