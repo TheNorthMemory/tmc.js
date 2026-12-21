@@ -1212,6 +1212,24 @@ declare namespace Tmall.Service {
     /** 税率 */
     tax_rate: string;
   }
+
+  /** {@link https://open.taobao.com/tmc.htm?docId=2838&docType=9 商品SKU计价因子变更通知} */
+  interface SalesFactorChanged {
+    /** 扩展属性（JSON字符串，预留） */
+    attributes?: string;
+    /** 实物主商品ID */
+    master_item_id: string;
+    /** 变更备注或审批拒绝原因 */
+    memo?: string;
+    /** 服务编码 */
+    service_code: string;
+    /** 商品SKU ID（无SKU商品为0） */
+    sku_id: string;
+    /** 变更时间（yyyy-MM-dd HH:mm:ss） */
+    time: string;
+    /** 变更事件类型（REVIEW=待复核 / APPROVED=审批通过 / REJECTED=审批拒绝 / DELETED=记录已删除） */
+    type: string;
+  }
 }
 
 /** 天猫服务 */

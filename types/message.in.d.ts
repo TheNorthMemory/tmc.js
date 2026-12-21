@@ -2614,6 +2614,8 @@ declare namespace IncomingMessage {
   type TmallScmSendTmcsDistributeSettleFee = Message & { content?: MessageContent & { topic?: 'tmall_scm_SendTmcsDistributeSettleFee', content?: string | Tmall.Scm.SendTmcsDistributeSettleFee } };
   /** {@link Tmall.Service.CycleBillInvoice 天猫服务 > 服务结算账期账单发票消息} */
   type TmallServiceCycleBillInvoice = Message & { content?: MessageContent & { topic?: 'tmall_service_CycleBillInvoice', content?: string | Tmall.Service.CycleBillInvoice } };
+  /** {@link Tmall.Service.SalesFactorChanged 天猫服务 > 商品SKU计价因子变更通知} */
+  type TmallServiceSalesFactorChanged = Message & { content?: MessageContent & { topic?: 'tmall_service_SalesFactorChanged', content?: string | Tmall.Service.SalesFactorChanged } };
   /** {@link Tmall.Servicecenter.ConsultationMessage 天猫服务 > 咨询工单消息} */
   type TmallServicecenterConsultationMessage = Message & { content?: MessageContent & { topic?: 'tmall_servicecenter_ConsultationMessage', content?: string | Tmall.Servicecenter.ConsultationMessage } };
   /** {@link Tmall.Servicecenter.TaskUpdate 天猫服务 > 天猫服务平台工单更新} */
@@ -6038,8 +6040,10 @@ declare namespace IncomingMessage {
   type TmallScm = TmallScmSendTmcsDistributeSettleFee;
   /**
    * - {@link TmallServiceCycleBillInvoice 天猫服务 > 服务结算账期账单发票消息}
+   * - {@link TmallServiceSalesFactorChanged 天猫服务 > 商品SKU计价因子变更通知}
    */
-  type TmallService = TmallServiceCycleBillInvoice;
+  type TmallService = TmallServiceCycleBillInvoice
+    | TmallServiceSalesFactorChanged;
   /**
    * - {@link TmallServicecenterConsultationMessage 天猫服务 > 咨询工单消息}
    * - {@link TmallServicecenterTaskUpdate 天猫服务 > 天猫服务平台工单更新}

@@ -2626,6 +2626,8 @@ declare interface TaoTopicsDescriptor {
   tmall_scm_SendTmcsDistributeSettleFee(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallScmSendTmcsDistributeSettleFee) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServiceCycleBillInvoice 天猫服务 > 服务结算账期账单发票消息} */
   tmall_service_CycleBillInvoice(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallServiceCycleBillInvoice) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TmallServiceSalesFactorChanged 天猫服务 > 商品SKU计价因子变更通知} */
+  tmall_service_SalesFactorChanged(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallServiceSalesFactorChanged) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServicecenterConsultationMessage 天猫服务 > 咨询工单消息} */
   tmall_servicecenter_ConsultationMessage(fn: (this: TaoMessageConsumer, message: IncomingMessage.TmallServicecenterConsultationMessage) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServicecenterTaskUpdate 天猫服务 > 天猫服务平台工单更新} */
@@ -6237,6 +6239,8 @@ declare interface TaoEventsListener {
   on(topic: 'tmall_scm_SendTmcsDistributeSettleFee', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallScmSendTmcsDistributeSettleFee) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServiceCycleBillInvoice 天猫服务 > 服务结算账期账单发票消息} */
   on(topic: 'tmall_service_CycleBillInvoice', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallServiceCycleBillInvoice) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TmallServiceSalesFactorChanged 天猫服务 > 商品SKU计价因子变更通知} */
+  on(topic: 'tmall_service_SalesFactorChanged', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallServiceSalesFactorChanged) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServicecenterConsultationMessage 天猫服务 > 咨询工单消息} */
   on(topic: 'tmall_servicecenter_ConsultationMessage', listener: (this: TaoMessageConsumer, message: IncomingMessage.TmallServicecenterConsultationMessage) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TmallServicecenterTaskUpdate 天猫服务 > 天猫服务平台工单更新} */
