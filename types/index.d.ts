@@ -302,6 +302,8 @@ declare interface TaoTopicsDescriptor {
   alibaba_idle_ISVReverseOrderChange(fn: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleISVReverseOrderChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleJobItemChangeStatusNotify 闲鱼 > 岗位状态变更通知} */
   alibaba_idle_JobItemChangeStatusNotify(fn: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleJobItemChangeStatusNotify) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.AlibabaIdleLocalHouseSettleNotify 闲鱼 > 闲鱼同城房产结算消息通知} */
+  alibaba_idle_LocalHouseSettleNotify(fn: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleLocalHouseSettleNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleLocalIMBindStatusSyn 闲鱼 > 闲鱼同城ka商家im绑定状态同步} */
   alibaba_idle_LocalIMBindStatusSyn(fn: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleLocalIMBindStatusSyn) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleLocalLeadConfirmSyn 闲鱼 > 闲鱼留资卡确认消息同步} */
@@ -1552,6 +1554,8 @@ declare interface TaoTopicsDescriptor {
   taobao_dpaas_FaceToCustomerAck(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDpaasFaceToCustomerAck) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDvExternal 阿里通信 > 淘宝数字虚拟外放} */
   taobao_dv_External(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDvExternal) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoEgoSkuApply 企业购供应商开放API > 企业购SKU报名状态变更通知} */
+  taobao_ego_SkuApply(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEgoSkuApply) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoiceBuyerConfirmSend 电子发票 > 买家确认发送到报销系统} */
   taobao_einvoice_BuyerConfirmSend(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEinvoiceBuyerConfirmSend) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoiceInvoiceRequestCreate 电子发票 > 电子发票开票请求} */
@@ -3236,6 +3240,8 @@ declare interface TaoTopicsDescriptor {
   taobao_dpaas(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDpaas) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDv} */
   taobao_dv(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDv) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoEgo} */
+  taobao_ego(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEgo) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoice} */
   taobao_einvoice(fn: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEinvoice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEpp} */
@@ -3915,6 +3921,8 @@ declare interface TaoEventsListener {
   on(topic: 'alibaba_idle_ISVReverseOrderChange', listener: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleISVReverseOrderChange) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleJobItemChangeStatusNotify 闲鱼 > 岗位状态变更通知} */
   on(topic: 'alibaba_idle_JobItemChangeStatusNotify', listener: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleJobItemChangeStatusNotify) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.AlibabaIdleLocalHouseSettleNotify 闲鱼 > 闲鱼同城房产结算消息通知} */
+  on(topic: 'alibaba_idle_LocalHouseSettleNotify', listener: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleLocalHouseSettleNotify) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleLocalIMBindStatusSyn 闲鱼 > 闲鱼同城ka商家im绑定状态同步} */
   on(topic: 'alibaba_idle_LocalIMBindStatusSyn', listener: (this: TaoMessageConsumer, message: IncomingMessage.AlibabaIdleLocalIMBindStatusSyn) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.AlibabaIdleLocalLeadConfirmSyn 闲鱼 > 闲鱼留资卡确认消息同步} */
@@ -5165,6 +5173,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_dpaas_FaceToCustomerAck', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDpaasFaceToCustomerAck) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDvExternal 阿里通信 > 淘宝数字虚拟外放} */
   on(topic: 'taobao_dv_External', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDvExternal) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoEgoSkuApply 企业购供应商开放API > 企业购SKU报名状态变更通知} */
+  on(topic: 'taobao_ego_SkuApply', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEgoSkuApply) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoiceBuyerConfirmSend 电子发票 > 买家确认发送到报销系统} */
   on(topic: 'taobao_einvoice_BuyerConfirmSend', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEinvoiceBuyerConfirmSend) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoiceInvoiceRequestCreate 电子发票 > 电子发票开票请求} */
@@ -6849,6 +6859,8 @@ declare interface TaoEventsListener {
   on(topic: 'taobao_dpaas', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDpaas) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoDv} */
   on(topic: 'taobao_dv', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoDv) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.TaobaoEgo} */
+  on(topic: 'taobao_ego', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEgo) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEinvoice} */
   on(topic: 'taobao_einvoice', listener: (this: TaoMessageConsumer, message: IncomingMessage.TaobaoEinvoice) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.TaobaoEpp} */

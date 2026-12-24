@@ -290,6 +290,8 @@ declare namespace IncomingMessage {
   type AlibabaIdleISVReverseOrderChange = Message & { content?: MessageContent & { topic?: 'alibaba_idle_ISVReverseOrderChange', content?: string | Alibaba.Idle.ISVReverseOrderChange } };
   /** {@link Alibaba.Idle.JobItemChangeStatusNotify 闲鱼 > 岗位状态变更通知} */
   type AlibabaIdleJobItemChangeStatusNotify = Message & { content?: MessageContent & { topic?: 'alibaba_idle_JobItemChangeStatusNotify', content?: string | Alibaba.Idle.JobItemChangeStatusNotify } };
+  /** {@link Alibaba.Idle.LocalHouseSettleNotify 闲鱼 > 闲鱼同城房产结算消息通知} */
+  type AlibabaIdleLocalHouseSettleNotify = Message & { content?: MessageContent & { topic?: 'alibaba_idle_LocalHouseSettleNotify', content?: string | Alibaba.Idle.LocalHouseSettleNotify } };
   /** {@link Alibaba.Idle.LocalIMBindStatusSyn 闲鱼 > 闲鱼同城ka商家im绑定状态同步} */
   type AlibabaIdleLocalIMBindStatusSyn = Message & { content?: MessageContent & { topic?: 'alibaba_idle_LocalIMBindStatusSyn', content?: string | Alibaba.Idle.LocalIMBindStatusSyn } };
   /** {@link Alibaba.Idle.LocalLeadConfirmSyn 闲鱼 > 闲鱼留资卡确认消息同步} */
@@ -1540,6 +1542,8 @@ declare namespace IncomingMessage {
   type TaobaoDpaasFaceToCustomerAck = Message & { content?: MessageContent & { topic?: 'taobao_dpaas_FaceToCustomerAck', content?: string | Taobao.Dpaas.FaceToCustomerAck } };
   /** {@link Taobao.Dv.External 阿里通信 > 淘宝数字虚拟外放} */
   type TaobaoDvExternal = Message & { content?: MessageContent & { topic?: 'taobao_dv_External', content?: string | Taobao.Dv.External } };
+  /** {@link Taobao.Ego.SkuApply 企业购供应商开放API > 企业购SKU报名状态变更通知} */
+  type TaobaoEgoSkuApply = Message & { content?: MessageContent & { topic?: 'taobao_ego_SkuApply', content?: string | Taobao.Ego.SkuApply } };
   /** {@link Taobao.Einvoice.BuyerConfirmSend 电子发票 > 买家确认发送到报销系统} */
   type TaobaoEinvoiceBuyerConfirmSend = Message & { content?: MessageContent & { topic?: 'taobao_einvoice_BuyerConfirmSend', content?: string | Taobao.Einvoice.BuyerConfirmSend } };
   /** {@link Taobao.Einvoice.InvoiceRequestCreate 电子发票 > 电子发票开票请求} */
@@ -3037,6 +3041,7 @@ declare namespace IncomingMessage {
    * - {@link AlibabaIdleISVRelationChange 闲鱼 > 三方服务服务商关联关系变更消息}
    * - {@link AlibabaIdleISVReverseOrderChange 闲鱼 > 同城三方服务逆向订单}
    * - {@link AlibabaIdleJobItemChangeStatusNotify 闲鱼 > 岗位状态变更通知}
+   * - {@link AlibabaIdleLocalHouseSettleNotify 闲鱼 > 闲鱼同城房产结算消息通知}
    * - {@link AlibabaIdleLocalIMBindStatusSyn 闲鱼 > 闲鱼同城ka商家im绑定状态同步}
    * - {@link AlibabaIdleLocalLeadConfirmSyn 闲鱼 > 闲鱼留资卡确认消息同步}
    * - {@link AlibabaIdleLocalMessageNotify 闲鱼 > 闲鱼KA商家询单消息通知}
@@ -3049,6 +3054,7 @@ declare namespace IncomingMessage {
     | AlibabaIdleISVRelationChange
     | AlibabaIdleISVReverseOrderChange
     | AlibabaIdleJobItemChangeStatusNotify
+    | AlibabaIdleLocalHouseSettleNotify
     | AlibabaIdleLocalIMBindStatusSyn
     | AlibabaIdleLocalLeadConfirmSyn
     | AlibabaIdleLocalMessageNotify;
@@ -4712,6 +4718,10 @@ declare namespace IncomingMessage {
    * - {@link TaobaoDvExternal 阿里通信 > 淘宝数字虚拟外放}
    */
   type TaobaoDv = TaobaoDvExternal;
+  /**
+   * - {@link TaobaoEgoSkuApply 企业购供应商开放API > 企业购SKU报名状态变更通知}
+   */
+  type TaobaoEgo = TaobaoEgoSkuApply;
   /**
    * - {@link TaobaoEinvoiceBuyerConfirmSend 电子发票 > 买家确认发送到报销系统}
    * - {@link TaobaoEinvoiceInvoiceRequestCreate 电子发票 > 电子发票开票请求}
@@ -6786,6 +6796,7 @@ declare namespace IncomingMessage {
    * - {@link TaobaoDispute}
    * - {@link TaobaoDpaas}
    * - {@link TaobaoDv}
+   * - {@link TaobaoEgo}
    * - {@link TaobaoEinvoice}
    * - {@link TaobaoEpp}
    * - {@link TaobaoFenxiao}
@@ -6917,6 +6928,7 @@ declare namespace IncomingMessage {
     | TaobaoDispute
     | TaobaoDpaas
     | TaobaoDv
+    | TaobaoEgo
     | TaobaoEinvoice
     | TaobaoEpp
     | TaobaoFenxiao

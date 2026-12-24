@@ -1697,6 +1697,23 @@ declare namespace Taobao.Dv {
   }
 }
 
+/** 企业购供应商开放API */
+declare namespace Taobao.Ego {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2841&docType=9 企业购SKU报名状态变更通知} */
+  interface SkuApply {
+    /** 变更后的报名状态，waiting为待报名，processing为报名中，completed为已报名，reject为报名驳回 */
+    apply_status: string;
+    /** 企业购商品ID */
+    ego_item_id: string;
+    /** 企业购SKU ID，无规格时为0 */
+    ego_sku_id: string;
+    /** 单条SKU报名通知的业务ID，重复投递时不变，可用于去重 */
+    event_id: string;
+    /** 报名状态变更时的Unix毫秒时间戳 */
+    event_time: string;
+  }
+}
+
 /** 电子发票 */
 declare namespace Taobao.Einvoice {
   /** {@link https://open.taobao.com/tmc.htm?docId=863&docType=9 买家确认发送到报销系统} */

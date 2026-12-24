@@ -1689,6 +1689,14 @@ declare namespace Alibaba.Idle {
     status: number;
   }
 
+  /** {@link https://open.taobao.com/tmc.htm?docId=2837&docType=9 闲鱼同城房产结算消息通知} */
+  interface LocalHouseSettleNotify {
+    /** 业务id */
+    biz_id: number;
+    /** 结算信息 */
+    settle_info: string;
+  }
+
   /** {@link https://open.taobao.com/tmc.htm?docId=2738&docType=9 闲鱼同城ka商家im绑定状态同步} */
   interface LocalIMBindStatusSyn {
     /** 行业 */
