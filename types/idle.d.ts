@@ -442,6 +442,8 @@ declare namespace Idle.Recycle {
     after_sale_type: string;
     /** 推进后状态 */
     after_status: string;
+    /** 角色 */
+    applicant_role: string;
     /** 推进前状态 */
     before_status: string;
     /** 买家id */
