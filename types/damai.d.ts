@@ -1,5 +1,13 @@
 /** 大麦第三方票务供应商接入 */
 declare namespace Damai.Distribution {
+  /** {@link https://open.taobao.com/tmc.htm?docId=2842&docType=9 分销链路支持开票-开票成功消息通知} */
+  interface InvoiceCompleted {
+    /** 分销渠道ID */
+    channel_id: number;
+    /** 主订单ID */
+    order_id: number | bigint;
+  }
+
   /** {@link https://open.taobao.com/tmc.htm?docId=2541&docType=9 履约补选座位成功通知三方} */
   interface MatchSeat {
     /** 主订单号 */

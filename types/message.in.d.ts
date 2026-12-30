@@ -1048,6 +1048,8 @@ declare namespace IncomingMessage {
   type CainiaoYimaSmsRecordPush = Message & { content?: MessageContent & { topic?: 'cainiao_yima_SmsRecordPush', content?: string | Cainiao.Yima.SmsRecordPush } };
   /** {@link Campus.Official.OrderPaid 天猫 > 校园官旗订单_买家已支付} */
   type CampusOfficialOrderPaid = Message & { content?: MessageContent & { topic?: 'campus_official_OrderPaid', content?: string | Campus.Official.OrderPaid } };
+  /** {@link Damai.Distribution.InvoiceCompleted 大麦第三方票务供应商接入 > 分销链路支持开票-开票成功消息通知} */
+  type DamaiDistributionInvoiceCompleted = Message & { content?: MessageContent & { topic?: 'damai_distribution_InvoiceCompleted', content?: string | Damai.Distribution.InvoiceCompleted } };
   /** {@link Damai.Distribution.MatchSeat 大麦第三方票务供应商接入 > 履约补选座位成功通知三方} */
   type DamaiDistributionMatchSeat = Message & { content?: MessageContent & { topic?: 'damai_distribution_MatchSeat', content?: string | Damai.Distribution.MatchSeat } };
   /** {@link Damai.Distribution.PerformCancel 大麦第三方票务供应商接入 > 场次取消消息推送} */
@@ -4025,6 +4027,7 @@ declare namespace IncomingMessage {
    */
   type CampusOfficial = CampusOfficialOrderPaid;
   /**
+   * - {@link DamaiDistributionInvoiceCompleted 大麦第三方票务供应商接入 > 分销链路支持开票-开票成功消息通知}
    * - {@link DamaiDistributionMatchSeat 大麦第三方票务供应商接入 > 履约补选座位成功通知三方}
    * - {@link DamaiDistributionPerformCancel 大麦第三方票务供应商接入 > 场次取消消息推送}
    * - {@link DamaiDistributionPerformStatus 大麦第三方票务供应商接入 > 场次状态变更推送}
@@ -4037,7 +4040,8 @@ declare namespace IncomingMessage {
    * - {@link DamaiDistributionSendExpress 大麦第三方票务供应商接入 > 履约发快递成功通知三方}
    * - {@link DamaiDistributionTicketItemStatus 大麦第三方票务供应商接入 > 票品状态变更}
    */
-  type DamaiDistribution = DamaiDistributionMatchSeat
+  type DamaiDistribution = DamaiDistributionInvoiceCompleted
+    | DamaiDistributionMatchSeat
     | DamaiDistributionPerformCancel
     | DamaiDistributionPerformStatus
     | DamaiDistributionPerformTimeChange

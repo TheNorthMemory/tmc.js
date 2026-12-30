@@ -1060,6 +1060,8 @@ declare interface TaoTopicsDescriptor {
   cainiao_yima_SmsRecordPush(fn: (this: TaoMessageConsumer, message: IncomingMessage.CainiaoYimaSmsRecordPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.CampusOfficialOrderPaid 天猫 > 校园官旗订单_买家已支付} */
   campus_official_OrderPaid(fn: (this: TaoMessageConsumer, message: IncomingMessage.CampusOfficialOrderPaid) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.DamaiDistributionInvoiceCompleted 大麦第三方票务供应商接入 > 分销链路支持开票-开票成功消息通知} */
+  damai_distribution_InvoiceCompleted(fn: (this: TaoMessageConsumer, message: IncomingMessage.DamaiDistributionInvoiceCompleted) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.DamaiDistributionMatchSeat 大麦第三方票务供应商接入 > 履约补选座位成功通知三方} */
   damai_distribution_MatchSeat(fn: (this: TaoMessageConsumer, message: IncomingMessage.DamaiDistributionMatchSeat) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.DamaiDistributionPerformCancel 大麦第三方票务供应商接入 > 场次取消消息推送} */
@@ -4679,6 +4681,8 @@ declare interface TaoEventsListener {
   on(topic: 'cainiao_yima_SmsRecordPush', listener: (this: TaoMessageConsumer, message: IncomingMessage.CainiaoYimaSmsRecordPush) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.CampusOfficialOrderPaid 天猫 > 校园官旗订单_买家已支付} */
   on(topic: 'campus_official_OrderPaid', listener: (this: TaoMessageConsumer, message: IncomingMessage.CampusOfficialOrderPaid) => void): TaoMessageConsumer;
+  /** {@link IncomingMessage.DamaiDistributionInvoiceCompleted 大麦第三方票务供应商接入 > 分销链路支持开票-开票成功消息通知} */
+  on(topic: 'damai_distribution_InvoiceCompleted', listener: (this: TaoMessageConsumer, message: IncomingMessage.DamaiDistributionInvoiceCompleted) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.DamaiDistributionMatchSeat 大麦第三方票务供应商接入 > 履约补选座位成功通知三方} */
   on(topic: 'damai_distribution_MatchSeat', listener: (this: TaoMessageConsumer, message: IncomingMessage.DamaiDistributionMatchSeat) => void): TaoMessageConsumer;
   /** {@link IncomingMessage.DamaiDistributionPerformCancel 大麦第三方票务供应商接入 > 场次取消消息推送} */
